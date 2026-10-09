@@ -1,7 +1,7 @@
 [project]
 name = "ai-quantum-pnemonia-detection"
 version = "0.1.0"
-description = "Add your description here"
+description = "Hybrid Quantum-Classical Neural Network Framework for Chest X-Ray Pneumonia Detection"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

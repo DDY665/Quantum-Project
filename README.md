@@ -6,7 +6,7 @@ This project investigates the synergy between state-of-the-art classical compute
 
 ---
 
-## 🏗️ Architecture Pipeline
+### Architecture Pipeline
 
 ```
                      Chest X-Ray Image (224 × 224 × 3)
@@ -39,7 +39,7 @@ This project investigates the synergy between state-of-the-art classical compute
 
 ---
 
-## 📊 Master Benchmark Evaluation Results
+## Master Benchmark Evaluation Results
 
 All 8 experiments were evaluated on the held-out test splits:
 
@@ -56,15 +56,15 @@ All 8 experiments were evaluated on the held-out test splits:
 
 ---
 
-## 🔬 Key Scientific Findings
+## Key Scientific Findings
 
-1. **Near Classical-Quantum Parity:** On Dataset A, the **8-qubit VQC with only 48 variational parameters achieved 98.75% accuracy and 99.01% ROC-AUC**, matching state-of-the-art classical neural networks with a ~2,000,000× parameter reduction in the classification head.
+1. **Near Classical-Quantum Parity:** On Dataset A, the **8-qubit VQC with only 72 variational parameters achieved 98.75% accuracy and 99.01% ROC-AUC**, matching state-of-the-art classical neural networks with a ~2,000,000× parameter reduction in the classification head.
 2. **High Discriminative Separability on Heterogeneous Data:** On multi-institution data (Dataset B), the VQC achieved **95.19% ROC-AUC**, confirming high Hilbert space class separation under domain shifts.
 3. **Lossless Information Compression:** The learnable MLP compression reduced the 1,792-dimensional multi-modal latent space down to 8 dimensions with near-zero performance loss (>99% accuracy retained).
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```
 ├── configs/               # Hyperparameter configuration files
@@ -76,6 +76,11 @@ All 8 experiments were evaluated on the held-out test splits:
 │   ├── processed/         # Dataset manifests and split CSVs
 │   └── cached_features/   # Pre-extracted 8-dim features for rapid QML training
 ├── checkpoints/           # Saved PyTorch and PennyLane model weights (.pt)
+├── docs/                  # Technical documentation and roadmap
+│   ├── ARCHITECTURE.md
+│   ├── IMPLEMENTATION_PLAN.md
+│   ├── PROJECT.md
+│   └── TASKS.md
 ├── models/                # PyTorch & PennyLane neural network definitions
 │   ├── densenet121.py     # Stage 1: DenseNet121 CNN baseline
 │   ├── vit.py             # Stage 2: Vision Transformer CLS token extractor
@@ -99,16 +104,15 @@ All 8 experiments were evaluated on the held-out test splits:
 ├── results/
 │   ├── figures/           # Confusion matrices, ROC curves, comparison charts
 │   └── tables/            # Metric JSONs and master benchmark tables
+├── app.py                 # Interactive diagnostic application (Streamlit)
 ├── test_project_integrity.py # 111-point end-to-end verification test suite
 ├── requirements.txt
-├── pyproject.toml
-├── TASKS.md               # Phase-by-phase completion tracker
-└── PROJECT.md             # Specification reference
+└── pyproject.toml
 ```
 
 ---
 
-## 🚀 Setup & Execution
+## Setup and Execution
 
 ### 1. Environment Installation
 
@@ -123,7 +127,7 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-### 2. Verify Everything on Your Machine
+### 2. Verify Environment and Test Suite
 
 Run the comprehensive 111-point integrity test suite:
 
