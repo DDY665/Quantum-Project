@@ -1,17 +1,25 @@
 [project]
 name = "ai-quantum-pnemonia-detection"
-version = "0.1.0"
-description = "Hybrid Quantum-Classical Neural Network Framework for Chest X-Ray Pneumonia Detection"
+version = "0.2.0"
+description = "Hybrid Quantum-Classical Neural Network Framework for Chest X-Ray Pneumonia Detection (Phase 2)"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "imagehash>=4.3",
-    "matplotlib>=3.11.1",
+    "matplotlib>=3.10.0",
     "numpy>=1.26,<3",
     "pandas>=2.2,<3",
+    "pennylane>=0.40.0",
     "pillow>=10.0",
+    "plotly>=5.20.0",
     "pydicom>=3.0",
-    "scikit-learn>=1.9.0",
-    "torch>=2.13.0",
-    "torchvision>=0.28.0",
+    "pyyaml>=6.0",
+    "scikit-learn>=1.5.0",
+    "scipy>=1.13.0",
+    "seaborn>=0.13.2",
+    "streamlit>=1.35.0",
+    "tabulate>=0.9.0",
+    "torch>=2.6.0",
+    "torchvision>=0.21.0",
+    "tqdm>=4.66.0",
 ]

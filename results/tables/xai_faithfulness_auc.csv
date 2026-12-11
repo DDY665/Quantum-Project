@@ -1,0 +1,5 @@
+Attribution Method,Deletion AUC (Mean ↓),Deletion AUC (Std),Insertion AUC (Mean ↑),Insertion AUC (Std),Faithfulness Gap (Ins - Del ↑)
+DenseNet-121 Grad-CAM,0.9758,0.0545,0.9987,0.0035,0.0229
+ViT-B/16 Attention Rollout,0.8251,0.139,0.9654,0.0577,0.1403
+Random Masking (DenseNet),1.0,0.0001,1.0,0.0001,0.0
+Random Masking (DenseNet+ViT),0.9997,0.0005,0.9998,0.0005,0.0

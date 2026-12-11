@@ -1,0 +1,15 @@
+Experiment,Model Architecture,Dataset,Accuracy (%),F1-Score (%),ROC-AUC (%),Specificity (%),Sensitivity (%),Precision (%)
+Exp 01,DenseNet121 Baseline (1024d),Dataset A,99.54,99.54,99.98,99.37,99.61,99.55
+Exp 02,DenseNet121 Baseline (1024d),Dataset B,96.43,96.47,99.65,96.91,96.24,96.57
+Exp 03,DenseNet121 + ViT-B/16 (1792d),Dataset A,99.54,99.54,99.88,98.32,100.0,99.55
+Exp 04,DenseNet121 + ViT-B/16 (1792d),Dataset B,97.38,97.39,99.71,96.55,97.72,97.4
+Exp 05,Classical 8-Dim Bottleneck,Dataset A,99.32,99.32,99.98,98.11,99.77,99.32
+Exp 06,Classical 8-Dim Bottleneck,Dataset B,97.17,97.17,99.69,95.82,97.72,97.18
+Exp 07,Baseline 8-Qubit VQC (Phase 1),Dataset A,98.75,98.74,99.01,96.0,99.77,98.76
+Exp 08,Baseline/Lab 8-Qubit VQC (Phase 1),Dataset B,93.71,93.83,96.99,96.36,92.63,94.31
+Exp 09,Enhanced 8-Qubit VQC (90p),Dataset A,98.92,98.92,99.3,97.68,99.38,98.92
+Exp 10,Enhanced 8-Qubit VQC (90p),Dataset B,93.86,93.96,96.26,95.09,93.37,94.28
+Exp 11,90-Param Classical MLP (90p),Dataset A,99.49,99.49,99.98,98.74,99.77,99.49
+Exp 12,90-Param Classical MLP (90p),Dataset B,97.01,97.02,99.68,96.0,97.42,97.04
+Exp 13,End-to-End Hybrid VQC (Joint),Dataset A,99.43,99.43,99.48,99.16,99.53,99.43
+Exp 14,End-to-End Hybrid VQC (Joint),Dataset B,96.7,96.69,97.69,94.0,97.79,96.69

@@ -1,0 +1,6 @@
+Cohort / Task,Model,AURC (↓),Acc@100% Cov,Acc@95% Cov,Acc@90% Cov,Acc@85% Cov,Acc@80% Cov
+"Dataset B (Binary, n=1,907)",Fourier Ring VQC (122p),0.00144,97.22%,99.28%,99.65%,99.88%,99.87%
+"Dataset B (Binary, n=1,907)",123p Classical MLP,0.00242,97.17%,99.34%,99.48%,99.51%,99.54%
+"Dataset B (Binary, n=1,907)",Fixed-Freq Ring VQC (90p),0.01847,93.86%,96.41%,96.79%,96.61%,96.40%
+"Dataset A (3-Class, n=1,757)",8-Qubit Enhanced VQC (99p),0.01957,91.24%,92.93%,94.12%,95.04%,96.09%
+"Dataset A (3-Class, n=1,757)",99p Classical MLP,0.02511,90.95%,92.69%,93.61%,94.57%,95.09%

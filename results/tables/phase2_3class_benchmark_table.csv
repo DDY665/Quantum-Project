@@ -1,0 +1,6 @@
+Model Architecture,Accuracy (%),Balanced Acc (%),Weighted F1 (%),Macro F1 (%),Macro ROC-AUC (%),Macro Specificity (%)
+DenseNet-121 (1024d),92.6,92.8,92.63,92.63,98.17,96.12
+DenseNet121 + ViT-B/16 (1792d),90.04,90.35,90.08,90.17,97.02,94.75
+Classical 8-Dim Bottleneck,90.84,91.23,90.87,90.91,97.48,95.24
+99-Param Classical Head (8d),90.95,91.34,90.98,91.02,97.25,95.3
+8-Qubit EnhancedVQC (PennyLane),91.24,91.27,91.26,91.31,97.24,95.3

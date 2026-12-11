@@ -1,0 +1,11 @@
+Dataset,Variant,CNOTs/Layer,Params,Accuracy (%),F1-Score (%),ROC-AUC (%),Specificity (%),Sensitivity (%),ECE (%)
+dataset_A,"Fixed-Freq Ring VQC (pi, stride=1)",8,90,98.92,98.92,99.3,97.68,99.38,1.4
+dataset_A,Fourier VQC — No Entanglement (0 CNOTs),0,122,99.49,99.49,99.98,98.74,99.77,0.52
+dataset_A,Fourier VQC — Ring Entanglement (stride=1),8,122,99.49,99.49,99.8,98.74,99.77,0.41
+dataset_A,"Fourier VQC — Multi-Range Entanglement (stride=1,2,3)",8,122,99.49,99.49,99.8,98.74,99.77,0.55
+dataset_A,123-Param Classical MLP (Matched),0,123,99.49,99.49,99.98,98.74,99.77,0.52
+dataset_B,"Fixed-Freq Ring VQC (pi, stride=1)",8,90,93.86,93.96,96.26,95.09,93.37,10.93
+dataset_B,Fourier VQC — No Entanglement (0 CNOTs),0,122,97.01,97.02,99.68,96.18,97.35,2.45
+dataset_B,Fourier VQC — Ring Entanglement (stride=1),8,122,97.22,97.23,99.68,96.0,97.72,2.3
+dataset_B,"Fourier VQC — Multi-Range Entanglement (stride=1,2,3)",8,122,97.12,97.12,99.63,96.0,97.57,2.38
+dataset_B,123-Param Classical MLP (Matched),0,123,97.17,97.17,99.69,95.82,97.72,2.64

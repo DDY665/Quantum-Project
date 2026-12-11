@@ -1,0 +1,17 @@
+model:
+  n_qubits: 8
+  n_layers: 3
+  hidden_dim: 128
+  dropout_rate: 0.2
+  num_classes: 2
+  unfreeze_top_vision_blocks: true
+
+training:
+  num_epochs: 3
+  lr_backbone_top: 0.00001
+  lr_compressor: 0.0001
+  lr_vqc: 0.003
+  weight_decay: 0.0001
+  class_weights: [1.45, 1.0]
+  batch_size: 32
+  seed: 42

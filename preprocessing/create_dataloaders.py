@@ -1,7 +1,9 @@
 from pathlib import Path
 
 import pandas as pd
-from PIL import Image
+from PIL import Image, ImageFile
+
+ImageFile.LOAD_TRUNCATED_IMAGES = True
 
 import torch
 from torch.utils.data import Dataset, DataLoader
@@ -344,7 +346,9 @@ def validate_split(
 
 def create_dataloaders(
     dataset_name: str,
+    batch_size: int | None = None,
 ):
+    eff_batch_size = batch_size if batch_size is not None else BATCH_SIZE
 
     print("=" * 60)
     print(
@@ -416,7 +420,7 @@ def create_dataloaders(
 
     train_loader = DataLoader(
         train_dataset,
-        batch_size=BATCH_SIZE,
+        batch_size=eff_batch_size,
         shuffle=True,
         num_workers=NUM_WORKERS,
         pin_memory=torch.cuda.is_available(),
@@ -424,7 +428,7 @@ def create_dataloaders(
 
     val_loader = DataLoader(
         val_dataset,
-        batch_size=BATCH_SIZE,
+        batch_size=eff_batch_size,
         shuffle=False,
         num_workers=NUM_WORKERS,
         pin_memory=torch.cuda.is_available(),
@@ -432,7 +436,7 @@ def create_dataloaders(
 
     test_loader = DataLoader(
         test_dataset,
-        batch_size=BATCH_SIZE,
+        batch_size=eff_batch_size,
         shuffle=False,
         num_workers=NUM_WORKERS,
         pin_memory=torch.cuda.is_available(),

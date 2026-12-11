@@ -1,0 +1,22 @@
+{
+    "accuracy": 0.9669638175144205,
+    "precision_weighted": 0.9669157106957557,
+    "precision_per_class": [
+        0.9451553930530164,
+        0.975735294117647
+    ],
+    "recall_weighted": 0.9669638175144205,
+    "recall_per_class": [
+        0.94,
+        0.9778924097273397
+    ],
+    "f1_weighted": 0.9669368835759281,
+    "f1_per_class": [
+        0.9425706472196901,
+        0.9768126610231873
+    ],
+    "specificity": 0.94,
+    "roc_auc": 0.9768768004287532,
+    "best_epoch": 3,
+    "trainable_params": 9480418
+}

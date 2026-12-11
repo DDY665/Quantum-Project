@@ -1,0 +1,292 @@
+{
+    "bootstrap_ci": [
+        {
+            "Dataset": "dataset_A",
+            "Model": "Classical 8-Dim Bottleneck",
+            "Accuracy (95% CI)": "99.32% [98.92, 99.66]",
+            "F1 (95% CI)": "99.31% [98.92, 99.66]",
+            "ROC-AUC (95% CI)": "99.98% [99.95, 100.00]",
+            "Specificity (95% CI)": "98.10% [96.84, 99.16]",
+            "Sensitivity (95% CI)": "99.77% [99.45, 100.00]",
+            "ECE (%)": 0.32,
+            "Brier Score": 0.0046
+        },
+        {
+            "Dataset": "dataset_A",
+            "Model": "90-Param Classical MLP",
+            "Accuracy (95% CI)": "99.49% [99.15, 99.77]",
+            "F1 (95% CI)": "99.49% [99.14, 99.77]",
+            "ROC-AUC (95% CI)": "99.98% [99.95, 100.00]",
+            "Specificity (95% CI)": "98.73% [97.68, 99.58]",
+            "Sensitivity (95% CI)": "99.77% [99.45, 100.00]",
+            "ECE (%)": 0.51,
+            "Brier Score": 0.0051
+        },
+        {
+            "Dataset": "dataset_A",
+            "Model": "Baseline 8-Qubit VQC",
+            "Accuracy (95% CI)": "98.75% [98.24, 99.26]",
+            "F1 (95% CI)": "98.74% [98.22, 99.26]",
+            "ROC-AUC (95% CI)": "99.01% [98.20, 99.69]",
+            "Specificity (95% CI)": "96.00% [94.32, 97.68]",
+            "Sensitivity (95% CI)": "99.77% [99.45, 100.00]",
+            "ECE (%)": 3.36,
+            "Brier Score": 0.0134
+        },
+        {
+            "Dataset": "dataset_A",
+            "Model": "Enhanced 8-Qubit VQC (90p)",
+            "Accuracy (95% CI)": "98.92% [98.41, 99.37]",
+            "F1 (95% CI)": "98.92% [98.41, 99.37]",
+            "ROC-AUC (95% CI)": "99.30% [98.69, 99.76]",
+            "Specificity (95% CI)": "97.69% [96.42, 98.95]",
+            "Sensitivity (95% CI)": "99.38% [98.91, 99.77]",
+            "ECE (%)": 1.4,
+            "Brier Score": 0.0107
+        },
+        {
+            "Dataset": "dataset_A",
+            "Model": "Fourier Ring VQC (122p)",
+            "Accuracy (95% CI)": "99.49% [99.15, 99.77]",
+            "F1 (95% CI)": "99.49% [99.14, 99.77]",
+            "ROC-AUC (95% CI)": "99.80% [99.41, 100.00]",
+            "Specificity (95% CI)": "98.73% [97.68, 99.58]",
+            "Sensitivity (95% CI)": "99.77% [99.45, 100.00]",
+            "ECE (%)": 0.41,
+            "Brier Score": 0.0045
+        },
+        {
+            "Dataset": "dataset_A",
+            "Model": "123-Param Classical MLP",
+            "Accuracy (95% CI)": "99.49% [99.15, 99.77]",
+            "F1 (95% CI)": "99.49% [99.14, 99.77]",
+            "ROC-AUC (95% CI)": "99.98% [99.95, 100.00]",
+            "Specificity (95% CI)": "98.73% [97.68, 99.58]",
+            "Sensitivity (95% CI)": "99.77% [99.45, 100.00]",
+            "ECE (%)": 0.52,
+            "Brier Score": 0.0051
+        },
+        {
+            "Dataset": "dataset_A",
+            "Model": "End-to-End Hybrid VQC",
+            "Accuracy (95% CI)": "99.43% [99.09, 99.77]",
+            "F1 (95% CI)": "99.43% [99.09, 99.77]",
+            "ROC-AUC (95% CI)": "99.48% [98.94, 99.90]",
+            "Specificity (95% CI)": "99.16% [98.32, 99.79]",
+            "Sensitivity (95% CI)": "99.53% [99.14, 99.84]",
+            "ECE (%)": 0.21,
+            "Brier Score": 0.006
+        },
+        {
+            "Dataset": "dataset_B",
+            "Model": "Classical 8-Dim Bottleneck",
+            "Accuracy (95% CI)": "97.16% [96.38, 97.85]",
+            "F1 (95% CI)": "97.17% [96.40, 97.86]",
+            "ROC-AUC (95% CI)": "99.69% [99.53, 99.82]",
+            "Specificity (95% CI)": "95.84% [94.00, 97.45]",
+            "Sensitivity (95% CI)": "97.70% [96.83, 98.45]",
+            "ECE (%)": 1.51,
+            "Brier Score": 0.0231
+        },
+        {
+            "Dataset": "dataset_B",
+            "Model": "90-Param Classical MLP",
+            "Accuracy (95% CI)": "97.01% [96.22, 97.75]",
+            "F1 (95% CI)": "97.02% [96.23, 97.75]",
+            "ROC-AUC (95% CI)": "99.69% [99.52, 99.81]",
+            "Specificity (95% CI)": "96.02% [94.18, 97.64]",
+            "Sensitivity (95% CI)": "97.41% [96.53, 98.16]",
+            "ECE (%)": 2.49,
+            "Brier Score": 0.026
+        },
+        {
+            "Dataset": "dataset_B",
+            "Model": "Baseline 8-Qubit VQC",
+            "Accuracy (95% CI)": "79.82% [78.61, 81.07]",
+            "F1 (95% CI)": "76.47% [74.75, 78.16]",
+            "ROC-AUC (95% CI)": "95.22% [93.73, 96.56]",
+            "Specificity (95% CI)": "34.41% [30.55, 38.36]",
+            "Sensitivity (95% CI)": "98.22% [97.49, 98.89]",
+            "ECE (%)": 12.32,
+            "Brier Score": 0.1139
+        },
+        {
+            "Dataset": "dataset_B",
+            "Model": "Enhanced 8-Qubit VQC (90p)",
+            "Accuracy (95% CI)": "93.87% [92.81, 94.97]",
+            "F1 (95% CI)": "93.96% [92.93, 95.01]",
+            "ROC-AUC (95% CI)": "96.27% [95.15, 97.31]",
+            "Specificity (95% CI)": "95.13% [93.09, 96.91]",
+            "Sensitivity (95% CI)": "93.35% [92.04, 94.62]",
+            "ECE (%)": 10.93,
+            "Brier Score": 0.0769
+        },
+        {
+            "Dataset": "dataset_B",
+            "Model": "Fourier Ring VQC (122p)",
+            "Accuracy (95% CI)": "97.22% [96.49, 97.90]",
+            "F1 (95% CI)": "97.22% [96.49, 97.91]",
+            "ROC-AUC (95% CI)": "99.68% [99.51, 99.82]",
+            "Specificity (95% CI)": "96.02% [94.18, 97.64]",
+            "Sensitivity (95% CI)": "97.70% [96.83, 98.45]",
+            "ECE (%)": 2.3,
+            "Brier Score": 0.0241
+        },
+        {
+            "Dataset": "dataset_B",
+            "Model": "123-Param Classical MLP",
+            "Accuracy (95% CI)": "97.16% [96.38, 97.85]",
+            "F1 (95% CI)": "97.17% [96.40, 97.86]",
+            "ROC-AUC (95% CI)": "99.69% [99.52, 99.81]",
+            "Specificity (95% CI)": "95.84% [94.00, 97.45]",
+            "Sensitivity (95% CI)": "97.70% [96.83, 98.45]",
+            "ECE (%)": 2.64,
+            "Brier Score": 0.0267
+        },
+        {
+            "Dataset": "dataset_B",
+            "Model": "End-to-End Hybrid VQC",
+            "Accuracy (95% CI)": "96.70% [95.86, 97.48]",
+            "F1 (95% CI)": "96.69% [95.86, 97.48]",
+            "ROC-AUC (95% CI)": "97.70% [96.68, 98.63]",
+            "Specificity (95% CI)": "94.02% [92.00, 96.00]",
+            "Sensitivity (95% CI)": "97.78% [96.98, 98.45]",
+            "ECE (%)": 1.58,
+            "Brier Score": 0.0298
+        }
+    ],
+    "hypothesis_tests": [
+        {
+            "Dataset": "dataset_A",
+            "Model A": "Baseline 8-Qubit VQC",
+            "Model B": "Enhanced 8-Qubit VQC (90p)",
+            "McNemar Chi2": 0.1905,
+            "McNemar p-value": 0.663624,
+            "DeLong AUC A (%)": 99.01,
+            "DeLong AUC B (%)": 99.3,
+            "DeLong Z": -1.4215,
+            "DeLong p-value": 0.155171
+        },
+        {
+            "Dataset": "dataset_A",
+            "Model A": "Enhanced 8-Qubit VQC (90p)",
+            "Model B": "Fourier Ring VQC (122p)",
+            "McNemar Chi2": 8.1,
+            "McNemar p-value": 0.001953,
+            "DeLong AUC A (%)": 99.3,
+            "DeLong AUC B (%)": 99.8,
+            "DeLong Z": -2.4024,
+            "DeLong p-value": 0.016288
+        },
+        {
+            "Dataset": "dataset_A",
+            "Model A": "123-Param Classical MLP",
+            "Model B": "Fourier Ring VQC (122p)",
+            "McNemar Chi2": 0.0,
+            "McNemar p-value": 1.0,
+            "DeLong AUC A (%)": 99.98,
+            "DeLong AUC B (%)": 99.8,
+            "DeLong Z": 1.0027,
+            "DeLong p-value": 0.31601
+        },
+        {
+            "Dataset": "dataset_A",
+            "Model A": "90-Param Classical MLP",
+            "Model B": "Enhanced 8-Qubit VQC (90p)",
+            "McNemar Chi2": 8.1,
+            "McNemar p-value": 0.001953,
+            "DeLong AUC A (%)": 99.98,
+            "DeLong AUC B (%)": 99.3,
+            "DeLong Z": 2.5191,
+            "DeLong p-value": 0.011767
+        },
+        {
+            "Dataset": "dataset_A",
+            "Model A": "Enhanced 8-Qubit VQC (90p)",
+            "Model B": "End-to-End Hybrid VQC",
+            "McNemar Chi2": 7.1111,
+            "McNemar p-value": 0.003906,
+            "DeLong AUC A (%)": 99.3,
+            "DeLong AUC B (%)": 99.48,
+            "DeLong Z": -1.2531,
+            "DeLong p-value": 0.210165
+        },
+        {
+            "Dataset": "dataset_A",
+            "Model A": "90-Param Classical MLP",
+            "Model B": "End-to-End Hybrid VQC",
+            "McNemar Chi2": 0.0,
+            "McNemar p-value": 1.0,
+            "DeLong AUC A (%)": 99.98,
+            "DeLong AUC B (%)": 99.48,
+            "DeLong Z": 2.0341,
+            "DeLong p-value": 0.041942
+        },
+        {
+            "Dataset": "dataset_B",
+            "Model A": "Baseline 8-Qubit VQC",
+            "Model B": "Enhanced 8-Qubit VQC (90p)",
+            "McNemar Chi2": 177.3358,
+            "McNemar p-value": 0.0,
+            "DeLong AUC A (%)": 95.19,
+            "DeLong AUC B (%)": 96.26,
+            "DeLong Z": -3.9853,
+            "DeLong p-value": 6.7e-05
+        },
+        {
+            "Dataset": "dataset_B",
+            "Model A": "Enhanced 8-Qubit VQC (90p)",
+            "Model B": "Fourier Ring VQC (122p)",
+            "McNemar Chi2": 53.6351,
+            "McNemar p-value": 0.0,
+            "DeLong AUC A (%)": 96.26,
+            "DeLong AUC B (%)": 99.68,
+            "DeLong Z": -6.99,
+            "DeLong p-value": 0.0
+        },
+        {
+            "Dataset": "dataset_B",
+            "Model A": "123-Param Classical MLP",
+            "Model B": "Fourier Ring VQC (122p)",
+            "McNemar Chi2": 0.0,
+            "McNemar p-value": 1.0,
+            "DeLong AUC A (%)": 99.69,
+            "DeLong AUC B (%)": 99.68,
+            "DeLong Z": 0.2512,
+            "DeLong p-value": 0.801643
+        },
+        {
+            "Dataset": "dataset_B",
+            "Model A": "90-Param Classical MLP",
+            "Model B": "Enhanced 8-Qubit VQC (90p)",
+            "McNemar Chi2": 48.3472,
+            "McNemar p-value": 0.0,
+            "DeLong AUC A (%)": 99.68,
+            "DeLong AUC B (%)": 96.26,
+            "DeLong Z": 7.017,
+            "DeLong p-value": 0.0
+        },
+        {
+            "Dataset": "dataset_B",
+            "Model A": "Enhanced 8-Qubit VQC (90p)",
+            "Model B": "End-to-End Hybrid VQC",
+            "McNemar Chi2": 35.1125,
+            "McNemar p-value": 0.0,
+            "DeLong AUC A (%)": 96.26,
+            "DeLong AUC B (%)": 97.69,
+            "DeLong Z": -4.6408,
+            "DeLong p-value": 3e-06
+        },
+        {
+            "Dataset": "dataset_B",
+            "Model A": "90-Param Classical MLP",
+            "Model B": "End-to-End Hybrid VQC",
+            "McNemar Chi2": 1.25,
+            "McNemar p-value": 0.263176,
+            "DeLong AUC A (%)": 99.68,
+            "DeLong AUC B (%)": 97.69,
+            "DeLong Z": 4.5271,
+            "DeLong p-value": 6e-06
+        }
+    ]
+}

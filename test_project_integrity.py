@@ -27,7 +27,7 @@ class TestRunner:
 
     def run_suite(self):
         print("=" * 80)
-        print("COMPREHENSIVE END-TO-END PROJECT VERIFICATION TEST SUITE")
+        print("COMPREHENSIVE END-TO-END PROJECT VERIFICATION TEST SUITE (PHASE 1 + PHASE 2)")
         print("=" * 80)
 
         self.test_environment()
@@ -37,19 +37,20 @@ class TestRunner:
         self.test_checkpoints()
         self.test_model_forward_passes()
         self.test_results_and_figures()
+        self.test_phase2_deliverables()
 
         print("\n" + "=" * 80)
         print(f"TEST SUMMARY: {self.passed} PASSED, {self.failed} FAILED")
         print("=" * 80)
         if self.failed == 0:
-            print("ALL SYSTEMS FULLY OPERATIONAL AND VERIFIED!")
+            print("ALL PHASE 1 & PHASE 2 SYSTEMS FULLY OPERATIONAL AND VERIFIED!")
         else:
             print("Issues detected:")
             for e in self.errors:
                 print(f" - {e}")
 
     def test_environment(self):
-        print("\n[1/7] Testing Environment & Key Dependencies...")
+        print("\n[1/8] Testing Environment & Key Dependencies...")
         self.check(
             "Python >= 3.10", sys.version_info >= (3, 10), f"Found {sys.version}"
         )
@@ -76,7 +77,7 @@ class TestRunner:
             self.check("Core ML Libraries", False, str(e))
 
     def test_data_integrity(self):
-        print("\n[2/7] Testing Dataset Manifests & Image Integrity...")
+        print("\n[2/8] Testing Dataset Manifests & Image Integrity...")
         splits = ["train", "val", "test"]
         valid_string_labels = {"PNEUMONIA", "NON_PNEUMONIA"}
         for ds in ["dataset_A", "dataset_B"]:
@@ -99,7 +100,7 @@ class TestRunner:
                     )
 
     def test_dataloaders(self):
-        print("\n[3/7] Testing PyTorch DataLoaders...")
+        print("\n[3/8] Testing PyTorch DataLoaders...")
         from preprocessing.create_dataloaders import create_dataloaders
         import preprocessing.create_dataloaders as cd
 
@@ -139,7 +140,7 @@ class TestRunner:
             cd.BATCH_SIZE = orig_batch
 
     def test_cached_features(self):
-        print("\n[4/7] Testing 8-Dimensional Cached Feature Embeddings...")
+        print("\n[4/8] Testing 8-Dimensional Cached Feature Embeddings...")
         cache_dir = PROJECT_ROOT / "data" / "cached_features"
         expected_files = [
             ("dataset_A_train_features.pt", 8198),
@@ -164,7 +165,7 @@ class TestRunner:
                 self.check(f"{fname} has no NaNs", not torch.isnan(feats).any())
 
     def test_checkpoints(self):
-        print("\n[5/7] Testing Pre-Trained Model Checkpoints...")
+        print("\n[5/8] Testing Pre-Trained Model Checkpoints...")
         checkpoints_dir = PROJECT_ROOT / "checkpoints"
         models = [
             "densenet121_dataset_A_best.pt",
@@ -191,7 +192,7 @@ class TestRunner:
                     self.check(f"Checkpoint loadable: {m}", False, str(e))
 
     def test_model_forward_passes(self):
-        print("\n[6/7] Testing Model Forward Passes (Smoke Test)...")
+        print("\n[6/8] Testing Model Forward Passes (Smoke Test)...")
         dummy_img = torch.randn(2, 3, 224, 224)
 
         # 1. DenseNet121
@@ -256,7 +257,7 @@ class TestRunner:
             self.check("8-Qubit VQC forward pass", False, str(e))
 
     def test_results_and_figures(self):
-        print("\n[7/7] Testing Master Benchmark Tables & Figures...")
+        print("\n[7/8] Testing Master Benchmark Tables & Figures...")
         tables_dir = PROJECT_ROOT / "results" / "tables"
         figures_dir = PROJECT_ROOT / "results" / "figures"
 
@@ -317,6 +318,121 @@ class TestRunner:
                 f"{stem} ROC Curve PNG exists & valid",
                 roc.exists() and roc.stat().st_size > 0,
             )
+
+    def test_phase2_deliverables(self):
+        print("\n[8/8] Testing Phase 2 Checkpoints, 3-Class Subtyping, NISQ+ZNE, Statistics & XAI...")
+        ckpt_dir = PROJECT_ROOT / "checkpoints"
+        tables_dir = PROJECT_ROOT / "results" / "tables"
+        figures_dir = PROJECT_ROOT / "results" / "figures"
+
+        # 1. Phase 2 Binary & E2E Checkpoints
+        p2_ckpts = [
+            "vqc_enhanced_dataset_A_best.pt",
+            "vqc_enhanced_dataset_B_best.pt",
+            "param_matched_classical_dataset_A_best.pt",
+            "param_matched_classical_dataset_B_best.pt",
+            "hybrid_e2e_dataset_A_best.pt",
+            "hybrid_e2e_dataset_B_best.pt",
+            "densenet121_3class_dataset_A_best.pt",
+            "densenet_vit_3class_dataset_A_best.pt",
+            "compression_3class_dataset_A_best.pt",
+            "param_matched_3class_dataset_A_best.pt",
+            "vqc_enhanced_3class_dataset_A_best.pt",
+            "vqc_fourier_nocnot_dataset_A_best.pt",
+            "vqc_fourier_ring_dataset_A_best.pt",
+            "vqc_fourier_multirange_dataset_A_best.pt",
+            "vqc_fourier_nocnot_dataset_B_best.pt",
+            "vqc_fourier_ring_dataset_B_best.pt",
+            "vqc_fourier_multirange_dataset_B_best.pt",
+        ]
+        for cname in p2_ckpts:
+            p = ckpt_dir / cname
+            self.check(f"Phase 2 checkpoint exists: {cname}", p.exists() and p.stat().st_size > 0)
+
+        # 2. 3-Class Manifests & Cached Features
+        valid_3c = {"NORMAL", "BACTERIAL_PNEUMONIA", "VIRAL_PNEUMONIA"}
+        for s, expected_n in [("train", 8198), ("val", 1757), ("test", 1757)]:
+            csv_p = PROJECT_ROOT / "data" / "processed" / "dataset_A_3class" / "splits" / f"{s}.csv"
+            self.check(f"3-Class split CSV exists: {s}.csv", csv_p.exists())
+            if csv_p.exists():
+                df = pd.read_csv(csv_p)
+                self.check(
+                    f"3-Class {s}.csv count == {expected_n} & valid labels",
+                    len(df) == expected_n and set(df["label"].unique()) == valid_3c,
+                )
+            feat_p = PROJECT_ROOT / "data" / "cached_features" / f"dataset_A_3class_{s}_features.pt"
+            self.check(f"3-Class cached features exist: {feat_p.name}", feat_p.exists())
+
+        # 3. Phase 2 Tables & Figures (NISQ+ZNE, Statistics, 3-Class, Unified Master)
+        p2_tables = [
+            "phase2_master_benchmark_table.csv",
+            "phase2_master_benchmark_table.md",
+            "phase2_3class_benchmark_table.csv",
+            "phase2_3class_benchmark_table.md",
+            "nisq_noise_zne_dataset_A.csv",
+            "phase2_bootstrap_confidence_intervals.csv",
+            "phase2_statistical_significance_tests.csv",
+            "phase2_statistical_analysis.md",
+            "quantum_entanglement_fourier_ablation.csv",
+            "quantum_entanglement_fourier_ablation.md",
+            "quantum_finite_shot_benchmark.csv",
+            "quantum_finite_shot_benchmark.md",
+        ]
+        for tname in p2_tables:
+            tp = tables_dir / tname
+            self.check(f"Phase 2 table exists: {tname}", tp.exists() and tp.stat().st_size > 0)
+
+        p2_figs = [
+            "phase2_master_benchmark_comparison.png",
+            "phase2_3class_benchmark_comparison.png",
+            "nisq_noise_zne_dataset_A.png",
+            "phase2_calibration_reliability.png",
+            "vqc_enhanced_3class_dataset_A_cm.png",
+            "vqc_enhanced_3class_dataset_A_roc.png",
+            "quantum_entanglement_fourier_ablation.png",
+            "quantum_finite_shot_benchmark.png",
+        ]
+        for fname in p2_figs:
+            fp = figures_dir / fname
+            self.check(f"Phase 2 figure exists: {fname}", fp.exists() and fp.stat().st_size > 0)
+
+        # 4. Phase 2 Model & XAI Smoke Tests
+        try:
+            import matplotlib.pyplot as plt
+            from models.vqc import build_vqc, load_vqc_from_checkpoint
+            from models.classical_head import ParamMatchedClassicalHead
+            from models.densenet121 import build_densenet121
+            from models.densenet_vit import build_densenet_vit
+            from evaluation.explainability import (
+                compute_densenet_gradcam,
+                compute_vit_attention_map,
+                render_vqc_circuit_figure,
+                compute_mc_dropout_uncertainty,
+            )
+            from PIL import Image
+
+            vqc2 = build_vqc(8, 3, variant="enhanced", num_classes=2)
+            vqc3 = load_vqc_from_checkpoint(ckpt_dir / "vqc_enhanced_3class_dataset_A_best.pt")
+            pm2 = ParamMatchedClassicalHead(8, 8, 2)
+            z = torch.randn(2, 8).clamp(-1, 1)
+            self.check("EnhancedVQC binary & 3-class forward passes", vqc2(z).shape == (2, 2) and vqc3(z).shape == (2, 3))
+            self.check("ParamMatchedClassicalHead (90p) forward pass", pm2(z).shape == (2, 2))
+
+            dummy_pil = Image.fromarray(np.uint8(np.random.randint(40, 200, (224, 224))), mode="L")
+            x_img = torch.randn(1, 3, 224, 224)
+            md = build_densenet121(pretrained=False, num_classes=2)
+            cam, ov1, _ = compute_densenet_gradcam(md, x_img, dummy_pil)
+            mv = build_densenet_vit(pretrained=False, num_classes=2)
+            att, ov2 = compute_vit_attention_map(mv.vit, x_img, dummy_pil)
+            unc = compute_mc_dropout_uncertainty(mv, x_img, n_passes=4)
+            fig = render_vqc_circuit_figure(vqc2, torch.zeros(8))
+            plt.close(fig)
+            self.check(
+                "XAI Grad-CAM, ViT Attention, Circuit Viz & MC Dropout smoke tests",
+                cam.shape == (7, 7) and att.shape == (14, 14) and ov1.size == (224, 224) and "status_label" in unc,
+            )
+        except Exception as e:
+            self.check("Phase 2 XAI & Model Smoke Tests", False, str(e))
 
 
 if __name__ == "__main__":

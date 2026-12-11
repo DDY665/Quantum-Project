@@ -1,0 +1,13 @@
+Dataset,Model A,Model B,McNemar Chi2,McNemar p-value,DeLong AUC A (%),DeLong AUC B (%),DeLong Z,DeLong p-value
+dataset_A,Baseline 8-Qubit VQC,Enhanced 8-Qubit VQC (90p),0.1905,0.663624,99.01,99.3,-1.4215,0.155171
+dataset_A,Enhanced 8-Qubit VQC (90p),Fourier Ring VQC (122p),8.1,0.001953,99.3,99.8,-2.4024,0.016288
+dataset_A,123-Param Classical MLP,Fourier Ring VQC (122p),0.0,1.0,99.98,99.8,1.0027,0.31601
+dataset_A,90-Param Classical MLP,Enhanced 8-Qubit VQC (90p),8.1,0.001953,99.98,99.3,2.5191,0.011767
+dataset_A,Enhanced 8-Qubit VQC (90p),End-to-End Hybrid VQC,7.1111,0.003906,99.3,99.48,-1.2531,0.210165
+dataset_A,90-Param Classical MLP,End-to-End Hybrid VQC,0.0,1.0,99.98,99.48,2.0341,0.041942
+dataset_B,Baseline 8-Qubit VQC,Enhanced 8-Qubit VQC (90p),177.3358,0.0,95.19,96.26,-3.9853,6.7e-05
+dataset_B,Enhanced 8-Qubit VQC (90p),Fourier Ring VQC (122p),53.6351,0.0,96.26,99.68,-6.99,0.0
+dataset_B,123-Param Classical MLP,Fourier Ring VQC (122p),0.0,1.0,99.69,99.68,0.2512,0.801643
+dataset_B,90-Param Classical MLP,Enhanced 8-Qubit VQC (90p),48.3472,0.0,99.68,96.26,7.017,0.0
+dataset_B,Enhanced 8-Qubit VQC (90p),End-to-End Hybrid VQC,35.1125,0.0,96.26,97.69,-4.6408,3e-06
+dataset_B,90-Param Classical MLP,End-to-End Hybrid VQC,1.25,0.263176,99.68,97.69,4.5271,6e-06

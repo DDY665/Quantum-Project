@@ -1,0 +1,10 @@
+Regime,Model,Test Cohort,Accuracy (%),F1-Score (%),ROC-AUC (%),Sensitivity (%),Specificity (%)
+Mixed-Domain (Trained on B),Fourier Ring VQC (122p),"Kermany Subset (n=1,749)",99.6,99.6,99.97,99.61,99.58
+Mixed-Domain (Trained on B),Fourier Ring VQC (122p),RSNA Adult Subset (n=158),70.89,70.91,82.05,69.05,72.97
+Mixed-Domain (Trained on B),Fourier Ring VQC (122p),"Combined Dataset B (n=1,907)",97.22,97.23,99.68,97.72,96.0
+Mixed-Domain (Trained on B),123p Classical MLP,"Kermany Subset (n=1,749)",99.6,99.6,99.97,99.61,99.58
+Mixed-Domain (Trained on B),123p Classical MLP,RSNA Adult Subset (n=158),70.25,70.28,81.82,69.05,71.62
+Mixed-Domain (Trained on B),123p Classical MLP,"Combined Dataset B (n=1,907)",97.17,97.17,99.69,97.72,95.82
+Zero-Shot (Trained on A only),DenseNet-121 (CNN),Unseen RSNA Adult (n=158),68.35,64.94,76.94,96.43,36.49
+Zero-Shot (Trained on A only),DenseNet + ViT-B/16,Unseen RSNA Adult (n=158),66.46,61.94,80.65,97.62,31.08
+Zero-Shot (Trained on A only),Fourier Ring VQC (122p),Unseen RSNA Adult (n=158),68.99,65.8,74.28,96.43,37.84

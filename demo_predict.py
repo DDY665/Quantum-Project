@@ -11,7 +11,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent
 sys.path.append(str(PROJECT_ROOT))
 
 from models.compressed_model import build_compressed_model
-from models.vqc import build_vqc
+from models.vqc import load_vqc_from_checkpoint
 
 def get_default_sample():
     # Try finding a pneumonia sample from dataset A or RSNA
@@ -95,15 +95,14 @@ def run_demo(image_path: Path = None, ground_truth: str = None):
 
     # 3. Stage 3: 8-Qubit PennyLane Quantum Classifier
     print("\n--- STAGE 3: 8-Qubit Variational Quantum Classifier (PennyLane) ---")
-    vqc_ckpt_path = PROJECT_ROOT / "checkpoints" / "vqc_dataset_A_best.pt"
+    vqc_ckpt_path = PROJECT_ROOT / "checkpoints" / "vqc_enhanced_dataset_A_best.pt"
+    if not vqc_ckpt_path.exists():
+        vqc_ckpt_path = PROJECT_ROOT / "checkpoints" / "vqc_dataset_A_best.pt"
     if not vqc_ckpt_path.exists():
         print(f"[!] Checkpoint not found: {vqc_ckpt_path}")
         return
 
-    vqc_model = build_vqc(n_qubits=8, n_layers=3)
-    vqc_ckpt = torch.load(vqc_ckpt_path, map_location="cpu")
-    vqc_model.load_state_dict(vqc_ckpt["model_state_dict"], strict=True)
-    vqc_model.eval()
+    vqc_model = load_vqc_from_checkpoint(vqc_ckpt_path, map_location="cpu")
 
     angles = [round(float(v) * 180, 1) for v in latent_vals]
     print(f"  * Quantum Angle Embeddings (deg):  {angles}")
